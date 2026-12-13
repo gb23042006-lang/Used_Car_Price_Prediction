@@ -1,0 +1,23 @@
+{
+    "selected_model": "Tuned Random Forest",
+    "selected_model_parameters": {
+        "n_estimators": 50,
+        "min_samples_split": 2,
+        "min_samples_leaf": 2,
+        "max_features": 0.5,
+        "max_depth": 24
+    },
+    "decision_tree_parameters": {
+        "min_samples_split": 10,
+        "min_samples_leaf": 2,
+        "max_features": 1.0,
+        "max_depth": 15
+    },
+    "random_forest_parameters": {
+        "n_estimators": 50,
+        "min_samples_split": 2,
+        "min_samples_leaf": 2,
+        "max_features": 0.5,
+        "max_depth": 24
+    }
+}
