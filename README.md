@@ -70,56 +70,62 @@ Used_Car_Price_Prediction/
 │   └── *.csv                            # Exported evaluation and experiment CSV files
 ├── .gitignore                           # Ignores dataset/vehicles.csv, cache & checkpoints
 └── README.md                            # Project documentation
+````
+## Data Analysis & Modeling Workflow
 
-Data Analysis & Modeling Workflow
-Exploratory Data Analysis (01_dataset_analysis.ipynb):
+1. **Exploratory Data Analysis (`01_dataset_analysis.ipynb`):**
+   * Prints all `41` column names and inspects missing value counts/percentages and summary statistics.
+   * Examines **Price vs. Odometer** (mileage depreciation trend), **Price vs. Year** (age/model-year curve), **Price by Manufacturer** (brand-level price spread), and **Price by Condition** (condition tier differences).
+2. **Preprocessing (`02_data_preprocessing.ipynb`):**
+   * Cleans invalid/outlier entries to obtain `285,068` records.
+   * Splits `80:20` into `228,054` train and `57,014` test sets before fitting transformations to prevent data leakage.
+   * Applies preprocessing via `ColumnTransformer` to produce `140` features.
+3. **Training & Evaluation (`03_model_training.ipynb`, `04_evaluation_experiments.ipynb`):**
+   * Trains regression models on the training set, evaluates on the `57,014`-row test set, and saves output tables to `results/`.
 
-Prints all 41 column names and inspects missing value counts/percentages and summary statistics.
+---
 
-Examines Price vs. Odometer (mileage depreciation trend), Price vs. Year (age/model-year curve), Price by Manufacturer (brand-level price spread), and Price by Condition (condition tier differences).
+## How to Run Locally
 
-Preprocessing (02_data_preprocessing.ipynb):
+1. **Clone the repository:**
+   ```bash
+   git clone [https://github.com/gb23042006-lang/Used_Car_Price_Prediction.git](https://github.com/gb23042006-lang/Used_Car_Price_Prediction.git)
+   cd Used_Car_Price_Prediction
+   ```
 
-Cleans invalid/outlier entries to obtain 285,068 records.
+2. **Install dependencies:**
+   ```bash
+   pip install numpy pandas matplotlib seaborn scikit-learn jupyter
+   ```
 
-Splits 80:20 into 228,054 train and 57,014 test sets before fitting transformations to prevent data leakage.
+3. **Download `vehicles.csv` from Kaggle:**
+   * Get the dataset from **[Kaggle](<KAGGLE_DATASET_URL>)**.
+   * Place the file at `dataset/vehicles.csv` (`Used_Car_Price_Prediction/dataset/vehicles.csv`).
 
-Applies preprocessing via ColumnTransformer to produce 140 features.
+4. **Execute notebooks in order:**
+   * `notebooks/01_dataset_analysis.ipynb`
+   * `notebooks/02_data_preprocessing.ipynb`
+   * `notebooks/03_model_training.ipynb`
+   * `notebooks/04_evaluation_experiments.ipynb`
 
-Training & Evaluation (03_model_training.ipynb, 04_evaluation_experiments.ipynb):
+---
 
-Trains regression models on the training set, evaluates on the 57,014-row test set, and saves output tables to results/.
+## Results
 
-How to Run Locally
-Clone the repository:
+All evaluation tables, tuning logs, and selected configurations are stored in `model results/`:
 
-Bash
-git clone [https://github.com/gb23042006-lang/Used_Car_Price_Prediction.git](https://github.com/gb23042006-lang/Used_Car_Price_Prediction.git)
-cd Used_Car_Price_Prediction
-Install dependencies:
+| File | Purpose |
+| :--- | :--- |
+| [`test_model_comparison`](<model results/test_model_comparison.csv>) | Compares final regression performance across models on the held-out test set (`57,014` samples). |
+| [`validation_model_comparison`](<model results/validation_model_comparison.csv>) | Compares candidate models on the validation set to select the best model prior to test evaluation. |
+| [`validation_vs_test_comparison`](<model results/validation_vs_test_comparison.csv>) | Contrasts validation and test metrics to check generalization and potential overfitting. |
+| [`hyperparameter_tuning_results`](<model results/hyperparameter_tuning_results.csv>) | Records hyperparameter search trials and tuning scores across configurations. |
+| [`best_parameters`](<model results/best_parameters.json>) | Stores the optimal hyperparameter set selected after tuning. |
 
-Bash
-pip install numpy pandas matplotlib seaborn scikit-learn jupyter
-Download vehicles.csv from Kaggle:
 
-Get the dataset from Kaggle.
+---
 
-Place the file at dataset/vehicles.csv (Used_Car_Price_Prediction/dataset/vehicles.csv).
+## Contributors & Acknowledgments
 
-Execute notebooks in order:
-
-notebooks/01_dataset_analysis.ipynb
-
-notebooks/02_data_preprocessing.ipynb
-
-notebooks/03_model_training.ipynb
-
-notebooks/04_evaluation_experiments.ipynb
-
-Results
-Experiment outputs and model evaluation tables are exported to results/*.csv. (Add your final metric table—RMSE, MAE, R²—here once experiments are finalized.)
-
-Contributors & Acknowledgments
-Team: [Your Name / Team Members]
-
-Dataset: Kaggle Used Cars Dataset (vehicles.csv)
+* **Team:** `7`
+* **Dataset:** Kaggle Used Cars Dataset (`vehicles.csv`)
